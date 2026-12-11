@@ -134,3 +134,20 @@ document.addEventListener('pointermove', event => {
 document.documentElement.addEventListener('pointerleave', restEyes);
 window.addEventListener('blur', restEyes);
 window.addEventListener('scroll', restEyes, {passive:true});
+const demoTabs = [...document.querySelectorAll('.phone-nav button')];
+const demoScreens = [...document.querySelectorAll('.phone-screen section')];
+function openDemoStep(step) {
+  demoScreens.forEach((panel, i) => {
+    panel.hidden = i !== step;
+    demoTabs[i].setAttribute('aria-current', i === step ? 'step' : 'false');
+  });
+}
+demoTabs.forEach((tab, i) => tab.onclick = () => openDemoStep(i));
+document.querySelectorAll('.phone-next').forEach((button, i) => {
+  button.onclick = () => {
+    const step = (i + 1) % demoTabs.length;
+    openDemoStep(step);
+    demoTabs[step].focus({preventScroll:true});
+  };
+});
+openDemoStep(0);
