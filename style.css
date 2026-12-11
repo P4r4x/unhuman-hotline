@@ -16,3 +16,5 @@ body{background:var(--paper,#f7f7ef)}main>section>div,main>section>small,main>se
 #receipt-terminal{display:block;white-space:pre-line;line-height:1.85;color:#583c34;border-top:1px dashed #a19886;padding-top:12px;margin-top:16px}
 
 .join .intake-end{margin-top:36px;border-top:1px solid #604745;padding-top:18px;color:#d39e99}
+
+#report-dialog{width:min(440px,90vw);max-height:85vh;box-sizing:border-box;border:1px solid #718679;border-radius:8px;padding:26px;background:#f0f2e9;color:#213e34}#report-dialog::backdrop{background:#111e19aa}#report-dialog h2{font-size:32px;margin:16px 0}#close-report{float:right;padding:4px 10px}#resident-report label{display:block;margin:14px 0}#resident-report :is(select,textarea){display:block;width:100%;padding:8px;margin-top:4px;font:inherit}#report-slip p,#report-record{margin:18px 0}#report-record blockquote{border-left:2px solid #986f64;padding-left:14px;margin:12px 0;overflow-wrap:anywhere}

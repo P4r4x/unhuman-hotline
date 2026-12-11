@@ -165,3 +165,33 @@ function stampReceipt() {
 stampReceipt();
 new MutationObserver(() => { if (!receipt.closest('section').hidden) stampReceipt(); })
   .observe(receipt.closest('section'), {attributes:true,attributeFilter:['hidden']});
+const reportDialog = document.querySelector('#report-dialog');
+const reportForm = document.querySelector('#resident-report');
+const slip = document.querySelector('#report-slip');
+const callback = document.querySelector('#read-callback');
+const record = document.querySelector('#report-record');
+const another = document.querySelector('#new-report');
+document.querySelector('#open-report').onclick = () => reportDialog.showModal();
+document.querySelector('#close-report').onclick = () => reportDialog.close();
+reportForm.onsubmit = event => {
+  event.preventDefault();
+  const words = reportForm.elements.words.value.trim();
+  if (!words) { reportForm.elements.words.focus(); return; }
+  document.querySelector('#echo').textContent = '“' + words + '”';
+  document.querySelector('#report-location').textContent = '现场组已按您登记的地点（' + reportForm.elements.place.value + '）接单。刚才有人从那里回了电话，说您已经到家了。';
+  reportForm.hidden = true;
+  slip.hidden = false;
+  callback.focus();
+};
+callback.onclick = () => {
+  callback.hidden = true;
+  record.hidden = false;
+  another.hidden = false;
+  another.focus();
+};
+another.onclick = () => {
+  reportForm.reset();
+  slip.hidden = record.hidden = another.hidden = true;
+  reportForm.hidden = callback.hidden = false;
+  reportForm.elements.place.focus();
+};
