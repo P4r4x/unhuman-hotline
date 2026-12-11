@@ -151,3 +151,14 @@ document.querySelectorAll('.phone-next').forEach((button, i) => {
   };
 });
 openDemoStep(0);
+const receipt = document.querySelector('#receipt-terminal');
+const browserAgent = navigator.userAgent;
+let terminal = /iPhone|iPad|Android|Windows|Macintosh|Linux/.exec(browserAgent)?.[0] || '浏览器';
+if (terminal === 'Macintosh' && navigator.maxTouchPoints > 1) terminal = 'iPad';
+const receiptTime = new Intl.DateTimeFormat('zh-CN', {hour:'2-digit',minute:'2-digit',hour12:false});
+function stampReceipt() {
+  receipt.textContent = '本次回执副本已在 ' + terminal + ' 终端打开　／　本地阅档时间 ' + receiptTime.format(new Date());
+}
+stampReceipt();
+new MutationObserver(() => { if (!receipt.closest('section').hidden) stampReceipt(); })
+  .observe(receipt.closest('section'), {attributes:true,attributeFilter:['hidden']});
