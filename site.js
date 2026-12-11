@@ -157,7 +157,9 @@ let terminal = /iPhone|iPad|Android|Windows|Macintosh|Linux/.exec(browserAgent)?
 if (terminal === 'Macintosh' && navigator.maxTouchPoints > 1) terminal = 'iPad';
 const receiptTime = new Intl.DateTimeFormat('zh-CN', {hour:'2-digit',minute:'2-digit',hour12:false});
 function stampReceipt() {
-  receipt.textContent = '本次回执副本已在 ' + terminal + ' 终端打开　／　本地阅档时间 ' + receiptTime.format(new Date());
+  const time = receiptTime.format(new Date());
+  const deviceLine = terminal === '浏览器' ? '您正在读这份回执。' : '您用的是 ' + terminal + ' 设备。';
+  receipt.textContent = '补充登记　' + time + '（您的本地时间）\n' + deviceLine + ' 刚才念到沈女士的时候，您还以为我们在找她。\n谢谢您打开这份回执。现在，要找到您，我们需要排查的范围已经小多了。';
 }
 stampReceipt();
 new MutationObserver(() => { if (!receipt.closest('section').hidden) stampReceipt(); })

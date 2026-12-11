@@ -12,3 +12,5 @@ body{background:var(--paper,#f7f7ef)}main>section>div,main>section>small,main>se
 .hotline-faq details{border:1px solid #acb8ab;background:#f1f4eb;border-radius:5px;margin:10px 0;color:#203c32}.hotline-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;font-weight:600;cursor:pointer;list-style:none}.hotline-faq summary::-webkit-details-marker{display:none}.hotline-faq summary::after{content:'+';font:20px monospace}.hotline-faq details[open] summary::after{content:'−'}.hotline-faq details p{padding:0 20px 20px;line-height:1.85}.hotline-faq summary:focus-visible{outline:2px solid #406756;outline-offset:2px}
 
 .hotline-faq>div{min-width:0}.hotline-faq .service-flow{margin-bottom:18px}.faq-list{box-sizing:border-box;width:100%;height:24rem;overflow-y:auto;scrollbar-gutter:stable;padding:3px 8px 3px 3px}.faq-list details:first-child{margin-top:0}@media(max-width:720px){.faq-list{height:22rem}}
+
+#receipt-terminal{display:block;white-space:pre-line;line-height:1.85;color:#583c34;border-top:1px dashed #a19886;padding-top:12px;margin-top:16px}
