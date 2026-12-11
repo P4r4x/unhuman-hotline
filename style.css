@@ -14,3 +14,5 @@ body{background:var(--paper,#f7f7ef)}main>section>div,main>section>small,main>se
 .hotline-faq>div{min-width:0}.hotline-faq .service-flow{margin-bottom:18px}.faq-list{box-sizing:border-box;width:100%;height:24rem;overflow-y:auto;scrollbar-gutter:stable;padding:3px 8px 3px 3px}.faq-list details:first-child{margin-top:0}@media(max-width:720px){.faq-list{height:22rem}}
 
 #receipt-terminal{display:block;white-space:pre-line;line-height:1.85;color:#583c34;border-top:1px dashed #a19886;padding-top:12px;margin-top:16px}
+
+.join .intake-end{margin-top:36px;border-top:1px solid #604745;padding-top:18px;color:#d39e99}

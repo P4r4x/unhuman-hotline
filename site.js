@@ -31,7 +31,7 @@ const layers = sections.map(section => ({
 const clamp = value => Math.min(1, Math.max(0, value));
 const guide = document.querySelector('#guide');
 const app = document.querySelector('.appblock');
-const revealNote = document.querySelector('.handover .signoff');
+const revealNote = document.querySelector('.intake-end');
 const subject = document.querySelector('#subject');
 let subjectChanged = false;
 try { subjectChanged = sessionStorage.getItem('terminal-eyes-revealed') === 'yes'; } catch {}
