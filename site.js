@@ -36,6 +36,7 @@ const subject = document.querySelector('#subject');
 let subjectChanged = false;
 try { subjectChanged = sessionStorage.getItem('terminal-eyes-revealed') === 'yes'; } catch {}
 function revealSubject() {
+  document.querySelector('#line-status').textContent = '接线员已经在等您了。您拨通后，请稍候片刻。我们想先听一听，您平时是怎样说第一声“喂”的。';
   subject.src = 'subject-eyes.webp';
   subject.parentElement.classList.add('revealed');
   subject.alt = '同一个人影睁着灰白的大眼睛，浑浊的瞳仁正对镜头';
